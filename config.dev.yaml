@@ -1,0 +1,58 @@
+host: localhost
+port: 3000
+grpc_port: 50051
+env: production
+base_url: http://localhost:8080
+front_base_url: http://localhost:8080
+jwt_secret: 
+jwt_expire: 720 # time in hours
+jwt_issuer: 
+totp_issuer: 
+admin_email: 
+admin_username: 
+admin_name: 
+admin_biography: 
+admin_password: 
+crypt_secret: "my32byteverysecuresecretkey!!!!!" # 32 character secret for encryption
+hash_salt: "my32byteverysecuresecretkey!!!!!"
+
+smtp:
+  from: 
+  host: 
+  password: 
+  port: 
+
+database:
+  host: 
+  port: 5432
+  name: 
+  user: 
+  password: 
+  sslmode: disable
+
+redis:
+  host: 
+  port: 6379
+  password:
+  db: 0
+
+allow_methods:
+  - GET
+  - POST
+  - PUT
+  - PATCH
+  - DELETE
+  - OPTIONS
+
+allow_headers:
+  - Accept
+  - Authorization
+  - Content-Type
+  - X-HASH
+  - X-CSRF-Token
+
+allow_origins:
+  - "http://localhost:5173"
+  - "http://localhost:3000"
+  - "http://localhost:8080"
+  - "*"

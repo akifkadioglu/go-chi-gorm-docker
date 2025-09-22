@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  app:
+    container_name: digiroom-app
+    build:
+      context: ./
+      dockerfile: dockerfile
+    image: digiroom-app:prod
+    volumes:
+      - ./:/app
+    ports:
+      - "3000:3000"
+      - "50051:50051"
+    depends_on:
+      - digiroom-psql
+    networks:
+      - digiroom_network
+    restart: always
+
+  digiroom-psql:
+    container_name: digiroom-psql
+    image: postgres:latest
+    volumes:
+      - digiroom_pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: digiroom
+      POSTGRES_PASSWORD: digiroom
+      POSTGRES_DB: digiroom
+    networks:
+      - digiroom_network
+    restart: unless-stopped
+
+  digiroom-redis:
+    container_name: digiroom-redis
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - digiroom_redis_data:/data
+    networks:
+      - digiroom_network
+    restart: unless-stopped
+
+networks:
+  digiroom_network:
+    name: digiroom_network
+    driver: bridge
+
+volumes:
+  digiroom_pg_data:
+    external: false
+  digiroom_redis_data:
+    external: false

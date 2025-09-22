@@ -1,0 +1,10 @@
+[
+    {
+        "id": "user.hello.success",
+        "translation": "Welcome to this application!"
+    },
+    {
+        "id": "user.error.not_found",
+        "translation": "User not found"
+    }
+]

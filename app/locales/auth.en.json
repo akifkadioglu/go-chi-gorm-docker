@@ -1,0 +1,26 @@
+[
+  {
+    "id": "auth.login.success",
+    "translation": "Login successful"
+  },
+  {
+    "id": "auth.register.success",
+    "translation": "Sign up successful"
+  },
+  {
+    "id": "auth.login.error.not_found",
+    "translation": "User not found"
+  },
+  {
+    "id": "auth.login.error.invalid_password",
+    "translation": "Invalid password"
+  },
+  {
+    "id": "auth.register.error.email_exists",
+    "translation": "Email already exists"
+  },
+  {
+    "id": "auth.register.error.password_mismatch",
+    "translation": "Passwords do not match"
+  }
+]

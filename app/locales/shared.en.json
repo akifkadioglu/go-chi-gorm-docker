@@ -1,0 +1,14 @@
+[
+  {
+    "id": "shared.error.decode",
+    "translation": "Failed to decode request body"
+  },
+  {
+    "id": "shared.error.validate",
+    "translation": "Invalid request data"
+  },
+  {
+    "id": "shared.error.something_went_wrong",
+    "translation": "Something went wrong"
+  }
+]

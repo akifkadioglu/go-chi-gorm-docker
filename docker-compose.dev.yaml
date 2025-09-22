@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  app:
+    container_name: starter-dev
+    build:
+      context: ./
+      dockerfile: dockerfile.dev
+    image: starter-app:dev
+    volumes:
+      - ./:/app
+    ports:
+      - "3000:3000"
+      - "50051:50051"
+    depends_on:
+      - starter-psql
+    networks:
+      - starter_network
+    restart: always
+
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    container_name: swagger-ui
+    ports:
+      - "8080:8080"
+    environment:
+      SWAGGER_JSON: /docs/swagger.json  # veya swagger.yaml da olabilir
+    volumes:
+      - ./docs:/docs:ro
+
+
+  starter-psql:
+    container_name: starter-psql
+    image: postgres:latest
+    volumes:
+      - starter_pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: starter
+      POSTGRES_PASSWORD: starter
+      POSTGRES_DB: starter
+    networks:
+      - starter_network
+    restart: unless-stopped
+
+  starter-pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: starter@mail.app
+      PGADMIN_DEFAULT_PASSWORD: starter
+    ports:
+      - "5050:80"
+    volumes:
+      - starter_pgadmin_data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json
+    networks:
+      - starter_network
+
+  starter-redis:
+    container_name: starter-redis
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - starter_redis_data:/data
+    networks:
+      - starter_network
+    restart: unless-stopped
+  
+  mailhog:
+    container_name: starter-test-mailhog
+    image: mailhog/mailhog:latest
+    environment:
+      SMTP_HOST: starter-test-mailhog
+      SMTP_PORT: 1025
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - starter_network
+    restart: always
+
+networks:
+  starter_network:
+    name: starter_network
+    driver: bridge
+
+volumes:
+  starter_pg_data:
+    external: false
+  starter_redis_data:
+    external: false
+  starter_pgadmin_data:
+    external: false
